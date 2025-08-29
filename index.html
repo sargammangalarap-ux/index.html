@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cybersecurity Awareness</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; background: #f5f5f5; }
+    header { background: #2c3e50; color: white; padding: 15px; text-align: center; }
+    nav { background: #34495e; padding: 10px; text-align: center; }
+    nav a { color: white; margin: 0 15px; text-decoration: none; font-weight: bold; }
+    section { padding: 40px 20px; }
+    h1, h2 { color: #2c3e50; }
+    .card {
+      background: white; border-radius: 10px; padding: 20px; margin: 15px;
+      box-shadow: 0px 3px 6px rgba(0,0,0,0.2);
+    }
+    .container {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px; margin: 20px 0;
+    }
+    footer {
+      background: #2c3e50; color: white; text-align: center;
+      padding: 15px; margin-top: 20px;
+    }
+    .quiz { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 3px 6px rgba(0,0,0,0.2); }
+    button { padding: 10px 15px; margin-top: 10px; cursor: pointer; border: none; border-radius: 5px; background: #3498db; color: white; }
+    input[type="password"] { padding: 10px; width: 200px; margin-top: 10px; }
+    #strength { font-weight: bold; margin-top: 5px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Cybersecurity Awareness Website</h1>
+  </header>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#applications">Applications</a>
+    <a href="#awareness">Awareness</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#tools">Tools</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section id="home">
+    <h2>Welcome to Cybersecurity Awareness</h2>
+    <p>Cybersecurity is the practice of protecting systems, networks, and programs from digital attacks. This website aims to spread awareness about its importance and applications.</p>
+  </section>
+
+  <section id="applications">
+    <h2>Applications of Cybersecurity</h2>
+    <div class="container">
+      <div class="card"><h3>Network Security</h3><p>Protects systems from unauthorized access and attacks.</p></div>
+      <div class="card"><h3>Data Protection</h3><p>Keeps sensitive data safe using encryption and backups.</p></div>
+      <div class="card"><h3>Cloud Security</h3><p>Ensures safety of data stored in cloud platforms.</p></div>
+      <div class="card"><h3>IoT Security</h3><p>Secures smart devices like CCTV, Alexa, and more.</p></div>
+      <div class="card"><h3>Application Security</h3><p>Prevents cyberattacks on apps and software.</p></div>
+      <div class="card"><h3>Cyber Forensics</h3><p>Helps investigate cybercrimes and track attackers.</p></div>
+      <div class="card"><h3>AI in Cybersecurity</h3><p>Uses AI to detect and stop suspicious activities faster.</p></div>
+      <div class="card"><h3>Blockchain Security</h3><p>Provides secure digital transactions and identity protection.</p></div>
+      <div class="card"><h3>User Awareness</h3><p>Training people to identify and prevent cyber threats.</p></div>
+    </div>
+  </section>
+
+  <section id="awareness">
+    <h2>Cybersecurity Awareness Tips</h2>
+    <ul>
+      <li>Use strong and unique passwords for all accounts.</li>
+      <li>Do not click unknown links or attachments in emails.</li>
+      <li>Enable two-factor authentication wherever possible.</li>
+      <li>Update your software and antivirus regularly.</li>
+      <li>Be cautious on public Wi-Fi networks.</li>
+    </ul>
+  </section>
+
+  <section id="quiz">
+    <h2>Cybersecurity Quiz</h2>
+    <div class="quiz">
+      <p><b>Q1:</b> What does a firewall do?</p>
+      <button onclick="checkAnswer(this, true)">Blocks unauthorized access</button>
+      <button onclick="checkAnswer(this, false)">Stores passwords</button>
+
+      <p><b>Q2:</b> Which is the strongest password?</p>
+      <button onclick="checkAnswer(this, false)">123456</button>
+      <button onclick="checkAnswer(this, true)">Xy!9@2Lp#</button>
+
+      <p id="result"></p>
+    </div>
+  </section>
+
+  <section id="tools">
+    <h2>Cybersecurity Tools</h2>
+    <div class="card">
+      <h3>Password Strength Checker</h3>
+      <input type="password" id="password" placeholder="Enter password" oninput="checkStrength()">
+      <p id="strength"></p>
+    </div>
+    <div class="card">
+      <h3>Phishing Awareness Game</h3>
+      <p id="emailText">Email: "Click here to claim your lottery prize!"</p>
+      <button onclick="checkPhishing(true)">This is Phishing</button>
+      <button onclick="checkPhishing(false)">This is Safe</button>
+      <p id="phishingResult"></p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>For more information or feedback, please reach out to us.</p>
+    <p>Email: cybersecurity@project.com</p>
+  </section>
+
+  <footer>
+    <p>Made with ❤️ by Sargam Mangalarap, Rugved Kulkarni and Akanksha Maske</p>
+  </footer>
+
+  <script>
+    function checkAnswer(btn, correct) {
+      const result = document.getElementById("result");
+      if (correct) {
+        result.innerHTML = "✅ Correct!";
+        result.style.color = "green";
+      } else {
+        result.innerHTML = "❌ Wrong Answer!";
+        result.style.color = "red";
+      }
+    }
+
+    function checkStrength() {
+      const pwd = document.getElementById("password").value;
+      const strength = document.getElementById("strength");
+      if (pwd.length < 4) {
+        strength.innerHTML = "Weak ❌"; strength.style.color = "red";
+      } else if (pwd.match(/[A-Z]/) && pwd.match(/[0-9]/) && pwd.match(/[^A-Za-z0-9]/)) {
+        strength.innerHTML = "Strong ✅"; strength.style.color = "green";
+      } else {
+        strength.innerHTML = "Medium ⚠️"; strength.style.color = "orange";
+      }
+    }
+
+    function checkPhishing(choice) {
+      const result = document.getElementById("phishingResult");
+      if (choice) {
+        result.innerHTML = "✅ Correct! This is a phishing attempt.";
+        result.style.color = "green";
+      } else {
+        result.innerHTML = "❌ Wrong! This email is fake and dangerous.";
+        result.style.color = "red";
+      }
+    }
+  </script>
+
+</body>
+</html>
